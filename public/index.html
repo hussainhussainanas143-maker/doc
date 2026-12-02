@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DocReader AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>DocReader AI</h1>
+    <p class="sub">Upload a document. AI reads it, analyses it, and answers your questions.</p>
+  </div>
+  <span id="badge" class="chip">connecting…</span>
+</header>
+<div id="warn" class="warn" hidden>The server has no API key yet. Add it to the <code>.env</code> file and restart the server (see README).</div>
+
+<div class="layout">
+  <section class="card source">
+    <h2>1. Your document</h2>
+    <div id="drop" tabindex="0">Drop a file here or click to choose<br><small>PDF, image, or text file · max 10 MB</small></div>
+    <input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.md,.csv,.json,text/*" hidden>
+    <div id="fname" class="fname"></div>
+    <textarea id="text" placeholder="…or paste text here"></textarea>
+    <div class="row">
+      <button id="go">Analyse</button>
+      <button id="sample" class="alt">Try a sample</button>
+      <button id="clear" class="alt">Clear</button>
+    </div>
+    <div id="status" role="status"></div>
+  </section>
+
+  <section class="main">
+    <div id="empty" class="card empty-state">Your analysis will appear here.<br>Then you can ask questions about the document.</div>
+
+    <div id="results" hidden>
+      <div class="tabs">
+        <button class="tab active" data-tab="analysis">Analysis</button>
+        <button class="tab" data-tab="ask">Ask the document</button>
+      </div>
+
+      <div id="p-analysis">
+        <div class="card"><div id="meta"></div><h2>Summary</h2><p id="summary"></p></div>
+        <div class="card"><h2>Key points</h2><div id="points"></div></div>
+        <div class="card"><h2>Key fields</h2><div id="fields"></div></div>
+        <div class="grid" id="entities"></div>
+        <div class="card"><h2>Action items</h2><div id="actions"></div></div>
+        <details class="card"><summary>JSON output</summary><pre id="json"></pre><button id="copy" class="alt">Copy JSON</button></details>
+      </div>
+
+      <div id="p-ask" hidden>
+        <div class="card">
+          <div id="chat"></div>
+          <div id="suggest"></div>
+          <div class="askrow">
+            <input id="q" type="text" maxlength="1000" placeholder="Ask anything about this document…">
+            <button id="ask">Ask</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
